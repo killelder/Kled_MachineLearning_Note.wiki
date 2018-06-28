@@ -4,5 +4,3 @@
 `tf.enable_eager_execution()`<br />
 `except:`<br />
 `pass`<br />
-
-(寫到這裡有點後悔用medium來寫, 覺得格式有點不符合程式需求, 應該使用git來寫)
