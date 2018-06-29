@@ -8,6 +8,8 @@ def input_fn(dataset):
     return feature_dict, label
 ```
 feature_dict是input data, label是ouput data  
+2. 定義feature columns  
+  
 ```python
 # Define three numeric feature columns.
 population = tf.feature_column.numeric_column('population')
