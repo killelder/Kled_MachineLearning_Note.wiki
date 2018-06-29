@@ -7,3 +7,11 @@ def input_fn(dataset):
     ...  # manipulate dataset, extracting feature names and the label
     return feature_dict, label
 ```
+feature_dict是input data, label是ouput data  
+```python
+# Define three numeric feature columns.
+population = tf.feature_column.numeric_column('population')
+crime_rate = tf.feature_column.numeric_column('crime_rate')
+median_education = tf.feature_column.numeric_column('median_education',
+                    normalizer_fn='lambda x: x - global_education_mean')
+```
