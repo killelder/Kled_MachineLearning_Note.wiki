@@ -18,3 +18,13 @@ crime_rate = tf.feature_column.numeric_column('crime_rate')
 median_education = tf.feature_column.numeric_column('median_education',
                     normalizer_fn='lambda x: x - global_education_mean')
 ```
+這邊應該是拿來當input用的??  
+
+3. 建立Estimator
+
+```python
+# Instantiate an estimator, passing the feature columns.
+estimator = tf.estimator.Estimator.LinearClassifier(
+    feature_columns=[population, crime_rate, median_education],
+    )
+```
