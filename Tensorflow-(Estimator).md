@@ -20,8 +20,8 @@ median_education = tf.feature_column.numeric_column('median_education',
 ```
 這邊應該是拿來當input用的??  
 
-3. 建立Estimator
-
+3. 建立 Estimator  
+(這邊舉例先使用pre-made Estimator就是已經建置好的model)
 ```python
 # Instantiate an estimator, passing the feature columns.
 estimator = tf.estimator.Estimator.LinearClassifier(
