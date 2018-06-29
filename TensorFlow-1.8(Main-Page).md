@@ -1,0 +1,1 @@
+[Eager Mode](https://github.com/killelder/Kled_MachineLearning_Note/wiki/Tensorflow-1.8-(Eager-Mode))
