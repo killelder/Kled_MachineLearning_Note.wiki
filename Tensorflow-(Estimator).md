@@ -38,3 +38,6 @@ estimator.train(input_fn=my_training_set, steps=2000)
   
 自己自製Estimators  
 Estimator主要核心function就是要實現training, evaluation, prediction  
+如果想要hidden layers以一些特別的方式連結，此時就會使用custom Estimator  
+如果想要計算獨特的metric，就使用custom Estimator  
+如果想要針對特別的問題優化，就使用custom Estimator  
