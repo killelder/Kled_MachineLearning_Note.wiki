@@ -2,5 +2,5 @@
 這裡有一個新模式 Eager Mode, 詳細可以看下面連結  
 [Eager Mode](https://github.com/killelder/Kled_MachineLearning_Note/wiki/Tensorflow-1.8-(Eager-Mode))  
   
-要建立一個最基本的NN主要由上而下要從Model->Layer->Neuron,  
-然後定義loss function, optimizer->組成training的方式  
+如何建立一個NN Model  
+Tensorflow提供了一個簡單的API : [Estimator](https://github.com/killelder/Kled_MachineLearning_Note/wiki/Tensorflow-(Estimator))  
