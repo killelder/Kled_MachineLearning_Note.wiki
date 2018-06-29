@@ -28,3 +28,11 @@ estimator = tf.estimator.Estimator.LinearClassifier(
     feature_columns=[population, crime_rate, median_education],
     )
 ```
+  
+4. Call training, evaluation 或是inference method  
+下面就是一個使用estimator的train的方法  
+```python
+# my_training_set is the function created in Step 1
+estimator.train(input_fn=my_training_set, steps=2000)
+```
+  
