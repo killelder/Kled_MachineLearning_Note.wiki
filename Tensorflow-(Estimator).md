@@ -36,3 +36,5 @@ estimator = tf.estimator.Estimator.LinearClassifier(
 estimator.train(input_fn=my_training_set, steps=2000)
 ```
   
+自己自製Estimators  
+Estimator主要核心function就是要實現training, evaluation, prediction  
