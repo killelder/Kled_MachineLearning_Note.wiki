@@ -56,3 +56,39 @@ def train_input_fn(features, labels, batch_size):
     # Return the read end of the pipeline.
     return dataset.make_one_shot_iterator().get_next()
 ```
+  
+2. Create feature columns
+```python
+# Feature columns describe how to use the input.
+my_feature_columns = []
+for key in train_x.keys():
+    my_feature_columns.append(tf.feature_column.numeric_column(key=key))
+```
+  
+3. Write a model function
+```python
+def my_model_fn(
+   features, # This is batch_features from input_fn
+   labels,   # This is batch_labels from input_fn
+   mode,     # An instance of tf.estimator.ModeKeys
+   params):  # Additional configuration
+```
+mode是指要training, predicting, or evaluating  
+params是其他額外的參數，可以從premade Estimator來看看範例  
+```python
+classifier = tf.estimator.Estimator(
+    model_fn=my_model,
+    params={
+        'feature_columns': my_feature_columns,
+        # Two hidden layers of 10 nodes each.
+        'hidden_units': [10, 10],
+        # The model must choose between 3 classes.
+        'n_classes': 3,
+    })
+```
+這裡的params帶入了feature_columns, hidden node個數, output class個數  
+  
+總而言之要寫一個model function必須要包含  
+> Define the model  
+> Specify Predict, Evaluate, Train calculations  
+  
