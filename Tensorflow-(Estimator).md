@@ -92,3 +92,5 @@ classifier = tf.estimator.Estimator(
 > Define the model  
 > Specify Predict, Evaluate, Train calculations  
   
+3-1 Define the model  
+model必須包含下面三種東西
