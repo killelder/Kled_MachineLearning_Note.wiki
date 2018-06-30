@@ -1,5 +1,5 @@
 pre-made Estimators包含四個步驟
-
+如果想看Custom Estimator怎麼建置[Custom Estimators](https://github.com/killelder/Kled_MachineLearning_Note/wiki/Tensorflow-(Custom-Estimator))  
 # 1. 寫一個import data的function
 
 ```python
