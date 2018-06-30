@@ -84,3 +84,25 @@ hidden layer有豐富的API，提供convolution, pooling, dropout
 # Compute logits (1 per class).
     logits = tf.layers.dense(net, params['n_classes'], activation=None)
 ```
+  
+# 3-2 Implement training, evaluation, and prediction  
+接下來只差實現train(), evaluate(), predict()就可以完成model了  
+train() -> ModeKeys.TRAIN  
+evaluate() -> ModeKeys.EVAL  
+predict() -> ModeKeys.PREDICT  
+這邊提到說每一個function return的東西必須要參照[EstimatorSpec](https://www.tensorflow.org/api_docs/python/tf/estimator/EstimatorSpec)  
+(但詳細我還沒看懂這邊)  
+
+## Prediction  
+```python
+# Compute predictions.
+predicted_classes = tf.argmax(logits, 1)
+if mode == tf.estimator.ModeKeys.PREDICT:
+    predictions = {
+        'class_ids': predicted_classes[:, tf.newaxis],
+        'probabilities': tf.nn.softmax(logits),
+        'logits': logits,
+    }
+    return tf.estimator.EstimatorSpec(mode, predictions=predictions)
+```
+在predict前, 一定要先train, trained model會存在model_dir  
