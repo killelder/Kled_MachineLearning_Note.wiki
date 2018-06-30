@@ -136,3 +136,13 @@ if mode == tf.estimator.ModeKeys.EVAL:
     return tf.estimator.EstimatorSpec(
         mode, loss=loss, eval_metric_ops=metrics)
 ```
+## Train  
+```python
+optimizer = tf.train.AdagradOptimizer(learning_rate=0.1)
+train_op = optimizer.minimize(loss, global_step=tf.train.get_global_step())
+if mode == tf.estimator.ModeKeys.TRAIN:
+    return tf.estimator.EstimatorSpec(mode, loss=loss, train_op=train_op)
+```
+  
+這篇裡面沒有教到如何客製Train, Predict, Optimize, Minimize, Evalute的方法  
+後續我會再繼續研究  
