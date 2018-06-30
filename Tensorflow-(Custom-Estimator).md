@@ -90,7 +90,7 @@ hidden layer有豐富的API，提供convolution, pooling, dropout
 train() -> ModeKeys.TRAIN  
 evaluate() -> ModeKeys.EVAL  
 predict() -> ModeKeys.PREDICT  
-這邊提到說每一個function return的東西必須要參照[EstimatorSpec](https://www.tensorflow.org/api_docs/python/tf/estimator/EstimatorSpec)  
+這邊提到說每一個function return的東西可以參照[EstimatorSpec](https://www.tensorflow.org/api_docs/python/tf/estimator/EstimatorSpec)  
 (但詳細我還沒看懂這邊)  
 
 ## Prediction  
@@ -106,3 +106,33 @@ if mode == tf.estimator.ModeKeys.PREDICT:
     return tf.estimator.EstimatorSpec(mode, predictions=predictions)
 ```
 在predict前, 一定要先train, trained model會存在model_dir  
+當call predict function的時候, tf.estimator.EstimatorSpec就會吐出predictions這個dictionaries  
+predictions有三個重要的pairs  
+> class_ids : 這裡應該是指幾種output class id可以對應到它們的名稱之類的
+> probabilities : 對應到該種類的機率  
+> logit : raw data  
+  
+## Calculate the loss  
+```python
+# Compute loss.
+loss = tf.losses.sparse_softmax_cross_entropy(labels=labels, logits=logits)
+```
+這邊看起來沒有教怎麼自定義loss function, 後續有更新會再更新連結  
+只根據分類法給了一個內建的lossfunction  
+  
+## Evaluate  
+當執行evaluate(), tf.estimator.EstimatorSpec會return loss and optionally more metrics  
+Google這邊的例子只return accuracy  
+```python
+# Compute evaluation metrics.
+accuracy = tf.metrics.accuracy(labels=labels,
+                               predictions=predicted_classes,
+                               name='acc_op')
+
+metrics = {'accuracy': accuracy}
+tf.summary.scalar('accuracy', accuracy[1])
+
+if mode == tf.estimator.ModeKeys.EVAL:
+    return tf.estimator.EstimatorSpec(
+        mode, loss=loss, eval_metric_ops=metrics)
+```
