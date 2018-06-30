@@ -1,6 +1,6 @@
 pre-made Estimators包含四個步驟
 
-1. 寫一個import data的function
+# 1. 寫一個import data的function
 
 ```python
 def input_fn(dataset):
@@ -9,7 +9,7 @@ def input_fn(dataset):
 ```
 feature_dict是input data, label是ouput data  
   
-2. 定義feature columns  
+# 2. 定義feature columns  
   
 ```python
 # Define three numeric feature columns.
