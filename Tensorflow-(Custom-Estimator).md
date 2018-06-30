@@ -57,5 +57,30 @@ classifier = tf.estimator.Estimator(
 # 3-1 Define the model  
 model必須包含下面三種東西  
 > input layer  
-> one or more hidden layer
+> one or more hidden layer  
 > output layer  
+  
+## input layer  
+所以在model function第一行就call
+```python
+# Use `input_layer` to apply the feature columns.
+    net = tf.feature_column.input_layer(features, params['feature_columns'])
+```
+把feature轉換成input  
+
+## hidden layer  
+hidden layer有豐富的API，提供convolution, pooling, dropout  
+下面是google示範最簡單的hidden layer寫法
+```python
+# Build the hidden layers, sized according to the 'hidden_units' param.
+    for units in params['hidden_units']:
+        net = tf.layers.dense(net, units=units, activation=tf.nn.relu)
+```
+其中比較值得注意的是net這個變數, net這個變數其實是上一層layer  
+所以這邊第一次iteration的時候要連接的是input layer  
+
+## output layer
+```python
+# Compute logits (1 per class).
+    logits = tf.layers.dense(net, params['n_classes'], activation=None)
+```
