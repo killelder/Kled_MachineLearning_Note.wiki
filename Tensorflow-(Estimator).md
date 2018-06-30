@@ -41,3 +41,18 @@ Estimator主要核心function就是要實現training, evaluation, prediction
 如果想要hidden layers以一些特別的方式連結，此時就會使用custom Estimator  
 如果想要計算獨特的metric，就使用custom Estimator  
 如果想要針對特別的問題優化，就使用custom Estimator  
+  
+如果要custom Estimator，必須要所有的function都要自製  
+1. Write an Input function
+```python
+def train_input_fn(features, labels, batch_size):
+    """An input function for training"""
+    # Convert the inputs to a Dataset.
+    dataset = tf.data.Dataset.from_tensor_slices((dict(features), labels))
+
+    # Shuffle, repeat, and batch the examples.
+    dataset = dataset.shuffle(1000).repeat().batch(batch_size)
+
+    # Return the read end of the pipeline.
+    return dataset.make_one_shot_iterator().get_next()
+```
