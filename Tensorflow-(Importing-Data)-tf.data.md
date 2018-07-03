@@ -12,5 +12,5 @@ B. tf.data.Iterator 提供了主要從dataset拿取元素的方法，returned by
 ```python
 Iterator.get_next()
 ```
-會產生下一組Dataset。
+會產生下一組Dataset。  
 
