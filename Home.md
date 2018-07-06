@@ -1,1 +1,80 @@
-Welcome to the Kled_MachineLearning_Note wiki!
+Welcome to the Kled_MachineLearning_Note wiki!  
+  
+這裡會介紹如何建立一個簡單的tensorflow模型, 包括訓練, predict, 以及evaluate  
+(因為是我在用的時候是TensorFlow 1.8.0版本)  
+如果不知道的話可以看看自己的version  
+```python
+import tensorflow as tf
+print("TensorFlow version: {}".format(tf.VERSION))
+```
+    
+# 1. 在這裡我會先打開eager mode  
+```python
+from __future__ import absolute_import, division, print_function
+
+import tensorflow as tf
+import tensorflow.contrib.eager as tfe
+
+try:
+    tfe.enable_eager_execution()
+except:
+    pass
+```
+這個動作可以讓eager mode與graph mode同時都可以work  
+  
+# 2. import training data into tf.data.Dataset  
+現在假設你已經從不管哪邊把features, label取出來以後  
+我們接下來下一步就是要把data放進去model training  
+tf.data提供很多API幫助我們直接把data取出來變成tf.data.Dataset  
+例如 :  
+```python
+train_dataset = tf.data.TextLineDataset(train_dataset_fp)
+train_dataset = train_dataset.skip(1)             # skip the first header row
+train_dataset = train_dataset.map(parse_csv)      # parse each row
+train_dataset = train_dataset.shuffle(buffer_size=1000)  # randomize
+train_dataset = train_dataset.batch(32)
+
+# View a single example entry from a batch
+features, label = iter(train_dataset).next()
+print("example features:", features[0])
+print("example label:", label[0])
+```
+  
+# 3. 建立model  
+這裡可以利用keras來建立model  
+```python
+model = tf.keras.Sequential([
+  tf.keras.layers.Dense(10, activation="relu", input_shape=(4,)),  # input shape required
+  tf.keras.layers.Dense(10, activation="relu"),
+  tf.keras.layers.Dense(3)
+])
+```
+
+# 4. Train the model  
+## Define the loss and gradient function  
+```python
+def loss(model, x, y):
+  y_ = model(x)
+  return tf.losses.sparse_softmax_cross_entropy(labels=y, logits=y_)
+
+
+def grad(model, inputs, targets):
+  with tf.GradientTape() as tape:
+    loss_value = loss(model, inputs, targets)
+  return tape.gradient(loss_value, model.variables)
+```
+
+## Create optimizer  
+```python
+optimizer = tf.train.GradientDescentOptimizer(learning_rate=0.01)
+```
+
+## 把上面的組成一個training loop  
+1. iteration each epoch (每一輪訓練)  
+2. 在一次epoch之內，所有的Dataset都要被iteration到  
+3. make prediction and compare it, calculate the loss and gradients  
+4. Use optimizer update  
+5. keep track some stats for visualization  
+6. repeat epoch  
+  
+
