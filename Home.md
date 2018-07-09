@@ -111,3 +111,48 @@ for epoch in range(num_epochs):
                                                                 epoch_loss_avg.result(),
                                                                 epoch_accuracy.result()))
 ```
+# 5. Visualize  
+可以使用TensorBoard，但也可以使用簡單的matplotlib來畫簡單的loss function和accuracy  
+```python
+import matplotlib as plt
+fig, axes = plt.subplots(2, sharex=True, figsize=(12, 8))
+fig.suptitle('Training Metrics')
+
+axes[0].set_ylabel("Loss", fontsize=14)
+axes[0].plot(train_loss_results)
+
+axes[1].set_ylabel("Accuracy", fontsize=14)
+axes[1].set_xlabel("Epoch", fontsize=14)
+axes[1].plot(train_accuracy_results)
+
+plt.show()
+```
+  
+# 6. Evaluate  
+```python
+test_accuracy = tfe.metrics.Accuracy()
+
+for (x, y) in test_dataset:
+  prediction = tf.argmax(model(x), axis=1, output_type=tf.int32)
+  test_accuracy(prediction, y)
+
+print("Test set accuracy: {:.3%}".format(test_accuracy.result()))
+```
+  
+# 7. Prediction  
+```python
+class_ids = ["Iris setosa", "Iris versicolor", "Iris virginica"]
+
+predict_dataset = tf.convert_to_tensor([
+    [5.1, 3.3, 1.7, 0.5,],
+    [5.9, 3.0, 4.2, 1.5,],
+    [6.9, 3.1, 5.4, 2.1]
+])
+
+predictions = model(predict_dataset)
+
+for i, logits in enumerate(predictions):
+  class_idx = tf.argmax(logits).numpy()
+  name = class_ids[class_idx]
+  print("Example {} prediction: {}".format(i, name))
+```
