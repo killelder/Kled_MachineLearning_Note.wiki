@@ -8,7 +8,7 @@ import tensorflow as tf
 print("TensorFlow version: {}".format(tf.VERSION))
 ```
     
-# 1. 在這裡我會先打開eager mode  
+# 1. 在這裡我會先打開eager mode(這裡有誤, 打開後就不能共用graph mode)  
 ```python
 from __future__ import absolute_import, division, print_function
 
