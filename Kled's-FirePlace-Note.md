@@ -50,7 +50,7 @@ if __name__ == "__main__":
 > datetime.fromtimestamp(0)  
 改成  
 > datetime.utcfromtimestamp(0)  
-即可  
+  
   
 # 3. Update Card  
 我不知道fireplace有沒有自動update card的機制，如果沒有的話，  
