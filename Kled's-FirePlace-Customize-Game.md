@@ -38,3 +38,50 @@ def setup_game() -> ".game.Game":
 
 ```
 這邊看起來很簡單，決定好兩個牌組，決定好兩個角色，塞給Game就可以start了  
+所以看起來要變換角色跟牌組就是在這邊改變  
+
+# 3. mulligan(換牌)  
+這邊則是看起來沒甚麼好變的，除非選手想留的牌不同  
+  
+# 4. play_turn()  
+```python
+def play_turn(game: ".game.Game") -> ".game.Game":
+	player = game.current_player
+
+	while True:
+		heropower = player.hero.power
+		if heropower.is_usable() and random.random() < 0.1:
+			if heropower.requires_target():
+				heropower.use(target=random.choice(heropower.targets))
+			else:
+				heropower.use()
+			continue
+
+		# iterate over our hand and play whatever is playable
+		for card in player.hand:
+			if card.is_playable() and random.random() < 0.5:
+				target = None
+				if card.must_choose_one:
+					card = random.choice(card.choose_cards)
+				if card.requires_target():
+					target = random.choice(card.targets)
+				print("Playing %r on %r" % (card, target))
+				card.play(target=target)
+
+				if player.choice:
+					choice = random.choice(player.choice.cards)
+					print("Choosing card %r" % (choice))
+					player.choice.choose(choice)
+
+				continue
+
+		# Randomly attack with whatever can attack
+		for character in player.characters:
+			if character.can_attack():
+				character.attack(random.choice(character.targets))
+
+		break
+
+	game.end_turn()
+	return game
+```
