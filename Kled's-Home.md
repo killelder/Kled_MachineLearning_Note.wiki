@@ -1,12 +1,4 @@
-Welcome to the Kled's Note wiki!  
-(Update to 2018/07/09)  
-  
-這裡打算做為Machine Learning的筆記本，  
-當然如果有source code也會放上來，  
-目前打算做的一個計劃，  
-利用 [**fireplace**](https://github.com/jleclanche/fireplace) 的 hearthstone simulator來做一個爐石機器人  
-所以日後應該會出現一個頁面是介紹fireplace的API  
-  
+
 下面介紹如何建立一個簡單的tensorflow模型, 包括訓練, predict, 以及evaluate  
 (因為是我在用的時候是TensorFlow 1.8.0版本)  
 如果不知道的話可以看看自己的version  
