@@ -82,3 +82,6 @@ if __name__ == "__main__":
   
 只是搜尋卡牌的方式不同，後續可能會偏向使用load() card id的方式去read卡牌  
 (後來看到在fireplace/cards/__init__.py就已經有做db, xml = cardxml.load()的動作了)  
+也就是我們上面的cards.db.initialize()  
+所以接下來想要深入看看test_full_game()裡面做了甚麼事情  
+並且嘗試Customize own game  
