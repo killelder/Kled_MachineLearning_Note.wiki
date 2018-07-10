@@ -59,16 +59,7 @@ if __name__ == "__main__":
 所以最好的方法就是先利用git sync [CardDefs.xml](https://github.com/HearthSim/hsdata)  
 後面的版號剛好可以對照現在爐石版本，確保是最新版本  
 確保版本無誤後，  
-```python
-from hearthstone import cardxml
-cardxml.load()
-    cardxml.load_dbf()
-    print(cardxml.cardid_cache[(None, 'enUS')][0]["AT_001"])
-    print(cardxml.dbf_cache[(None, 'enUS')][0][2539])
-```
-  
-使用下面的方式則可以做搜尋卡片的動作  
-但只會return Card IDs，不會return Card objects  
+
 ```python
 from hearthstone import cardxml
 if __name__ == "__main__":
