@@ -56,19 +56,28 @@ if __name__ == "__main__":
 目前看起來fireplace沒有auto update card的機制，  
 根據fireplace的描述，裡面的行為是依照 [CardDef.xml](https://github.com/HearthSim/hsdata)  
 再透過 [python-hearthstone](https://github.com/hearthsim/python-hearthstone) parse出來的  
-所以最好的方法就是利用git download CardDefs.xml  
-![](https://imgur.com/QCF0SBK)
-
+所以最好的方法就是先利用git sync [CardDefs.xml](https://github.com/HearthSim/hsdata)  
+後面的版號剛好可以對照現在爐石版本，確保是最新版本  
+確保版本無誤後，  
+```python
+from hearthstone import cardxml
+cardxml.load()
+    cardxml.load_dbf()
+    print(cardxml.cardid_cache[(None, 'enUS')][0]["AT_001"])
+    print(cardxml.dbf_cache[(None, 'enUS')][0][2539])
+```
   
 使用下面的方式則可以做搜尋卡片的動作  
 但只會return Card IDs，不會return Card objects  
 ```python
-import fireplace.cards
-from hearthstone.enums import CardType
-
-minions = fireplace.cards.filter(
-	collectible=True,
-	cost=3,
-	type=CardType.MINION
-)
+from hearthstone import cardxml
+if __name__ == "__main__":
+    cardxml.load()
+    cardxml.load_dbf()
+    print(cardxml.cardid_cache[(None, 'enUS')][0]["AT_001"])
+    print(cardxml.dbf_cache[(None, 'enUS')][0][2539])
 ```
+這兩個都會print出  
+> Flame Lance  
+只是搜尋卡牌的方式不同，後續可能會偏向使用load() card id的方式去read卡牌  
+(後來看到在fireplace/cards/__init__.py就已經有做db, xml = cardxml.load()的動作了)  
