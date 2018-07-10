@@ -84,4 +84,4 @@ if __name__ == "__main__":
 (後來看到在fireplace/cards/__init__.py就已經有做db, xml = cardxml.load()的動作了)  
 也就是我們上面的cards.db.initialize()  
 所以接下來想要深入看看test_full_game()裡面做了甚麼事情  
-並且嘗試Customize own game  
+並且嘗試 [Customize our own game](https://github.com/killelder/Kled_MachineLearning_Note/wiki/Kled's-FirePlace-Customize-Game)  
