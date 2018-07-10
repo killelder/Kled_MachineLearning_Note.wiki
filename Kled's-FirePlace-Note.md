@@ -79,5 +79,6 @@ if __name__ == "__main__":
 ```
 這兩個都會print出  
 > Flame Lance  
+  
 只是搜尋卡牌的方式不同，後續可能會偏向使用load() card id的方式去read卡牌  
 (後來看到在fireplace/cards/__init__.py就已經有做db, xml = cardxml.load()的動作了)  
