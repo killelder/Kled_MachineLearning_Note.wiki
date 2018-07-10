@@ -47,9 +47,9 @@ if __name__ == "__main__":
 但我使用python3.6的時候會出現fromtimestamp(0)的錯誤  
 這裡進去報錯的那行根據 [timestamp issue](https://github.com/home-assistant/appdaemon/issues/83)  
 把
-> datetime.fromtimestamp(0)  
+> datetime.fromtimestamp(0)
 改成  
-> datetime.utcfromtimestamp(0)  
+> datetime.utcfromtimestamp(0)
 即可  
   
 # 3. Update Card  
