@@ -56,7 +56,8 @@ if __name__ == "__main__":
 目前看起來fireplace沒有auto update card的機制，  
 根據fireplace的描述，裡面的行為是依照 [CardDef.xml](https://github.com/HearthSim/hsdata)  
 再透過 [python-hearthstone](https://github.com/hearthsim/python-hearthstone) parse出來的  
-所以最好的方法就是利用git download CardDefs.xml (後面的patch![patch版本](https://imgur.com/QCF0SBK))
+所以最好的方法就是利用git download CardDefs.xml  
+![](https://imgur.com/QCF0SBK)
 
   
 使用下面的方式則可以做搜尋卡片的動作  
