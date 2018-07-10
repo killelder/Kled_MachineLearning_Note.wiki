@@ -20,3 +20,21 @@ def play_full_game() -> ".game.Game":
 可以看到第一行是setup_game()，  
 for player in game.players:，之後這段則是隨機抽牌跟一開始的選牌動作  
 while True:，這邊就是每回合做的事情  
+# 2. setup_game()  
+```python
+def setup_game() -> ".game.Game":
+	from .game import Game
+	from .player import Player
+
+	deck1 = random_draft(CardClass.MAGE)
+	deck2 = random_draft(CardClass.WARRIOR)
+	player1 = Player("Player1", deck1, CardClass.MAGE.default_hero)
+	player2 = Player("Player2", deck2, CardClass.WARRIOR.default_hero)
+
+	game = Game(players=(player1, player2))
+	game.start()
+
+	return game
+
+```
+這邊看起來很簡單，決定好兩個牌組，決定好兩個角色，塞給Game就可以start了  
