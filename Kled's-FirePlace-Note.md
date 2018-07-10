@@ -57,4 +57,16 @@ if __name__ == "__main__":
 我可能必須要自己加,  
 根據fireplace的描述，裡面的行為是依照 [CardDef.xml](https://github.com/HearthSim/hsdata)  
 再透過 [python-hearthstone](https://github.com/hearthsim/python-hearthstone) parse出來的  
+  
+使用下面的方式則可以做搜尋卡片的動作  
+但只會return Card IDs，不會return Card objects  
+```python
+import fireplace.cards
+from hearthstone.enums import CardType
 
+minions = fireplace.cards.filter(
+	collectible=True,
+	cost=3,
+	type=CardType.MINION
+)
+```
