@@ -92,3 +92,14 @@ play_turn這邊應該會有比較複雜的行為
 而在那之前每次行動都要考慮所有可能的action space  
   
 # 5. Customize  
+所以這裡第一步驟要做的事情就是自組牌組  
+自組牌組最好的方式應該是使用cards.filter  
+```python
+import fireplace.cards
+fireplace.cards.filter(name="Wisp")
+```
+值得注意的是，在我找死亡騎士的英雄卡牌的時候竟然找不到  
+但是CardDef.xml裡面還是有  
+所以這裡我上網抄了牌組  
+透過 [爐石透視鏡](http://gametsg.techbang.com/hs/) 的中英兌換  
+然後搜尋各個ID組出了兩個牌組  
