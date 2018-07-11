@@ -1,6 +1,6 @@
 如果看過 [前一篇](https://github.com/killelder/Kled_MachineLearning_Note/wiki/Kled's-FirePlace-Note)  
 大致上了解了fireplace以後，  
-這邊我們要來姊西看看play_full_game()裡面做了甚麼事情  
+這邊我們要來解析看看play_full_game()裡面做了甚麼事情  
 # 1. play_full_game()  
 ```python
 def play_full_game() -> ".game.Game":
