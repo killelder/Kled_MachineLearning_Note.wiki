@@ -102,4 +102,4 @@ fireplace.cards.filter(name="Wisp")
 但是CardDef.xml裡面還是有  
 所以這裡我上網抄了牌組  
 透過 [爐石透視鏡](http://gametsg.techbang.com/hs/) 的中英兌換  
-然後搜尋各個ID組出了兩個牌組  
+然後搜尋各個ID組出了兩個牌組([deck1.txt deck2.txt](https://github.com/killelder/Kled_MachineLearning_Note))    
