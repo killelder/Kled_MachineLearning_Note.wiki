@@ -1,5 +1,5 @@
 Welcome to the Kled's Note wiki!  
-(Update to 2018/07/10)  
+(Update to 2018/07/11)  
 
 這裡打算做為Machine Learning的筆記本，  
 當然如果有source code也會放上來，  
