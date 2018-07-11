@@ -90,3 +90,5 @@ play_turn這邊應該會有比較複雜的行為
 但實際上player的行為先後順序是會有差的，所以action space可能會千變萬化  
 如果要改變上面的行動方式，建議是必須要等到player明確說要end，或是真的沒辦法行動了才強制break  
 而在那之前每次行動都要考慮所有可能的action space  
+  
+# 5. Customize  
