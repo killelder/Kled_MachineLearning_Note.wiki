@@ -91,7 +91,7 @@ play_turn這邊應該會有比較複雜的行為
 如果要改變上面的行動方式，建議是必須要等到player明確說要end，或是真的沒辦法行動了才強制break  
 而在那之前每次行動都要考慮所有可能的action space  
   
-# 5. Customize  
+# 5. Customize-1(Creating own decks)  
 所以這裡第一步驟要做的事情就是自組牌組  
 自組牌組最好的方式應該是使用cards.filter  
 ```python
