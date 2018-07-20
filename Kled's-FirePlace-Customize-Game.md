@@ -103,3 +103,10 @@ fireplace.cards.filter(name="Wisp")
 所以這裡我上網抄了牌組  
 透過 [爐石透視鏡](http://gametsg.techbang.com/hs/) 的中英兌換  
 然後搜尋各個ID組出了兩個牌組([deck1.txt deck2.txt](https://github.com/killelder/Kled_MachineLearning_Note))    
+  
+# 6. AI Training  
+這裡的預想是這樣的，當我們在決定要下哪一張牌的時候會參考的資訊 : 過去到現在的所有資訊  
+因此在這樣的預想下，我們應該會選擇使用RNN來帶入之前的任何資訊  
+這些資訊包含了手牌、職業、打過的牌、場上的牌、做過的行為等等  
+
+ 
