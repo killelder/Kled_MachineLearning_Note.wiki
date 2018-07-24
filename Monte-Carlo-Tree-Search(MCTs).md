@@ -1,19 +1,19 @@
 [**參考**](http://mcts.ai/about/index.html)  
   
 MCTs可以分成四個steps  
-1. Selection  
+## 1. Selection  
 Starting at root node R, recursively select optimal child nodes (explained below) until a leaf node L is reached.  
 從root開始選，然後一直選擇最好的child node，直到最後到達分支底部  
   
-2. Expansion   
+## 2. Expansion   
 If L is a not a terminal node (i.e. it does not end the game) then create one or more child nodes and select one C.  
 如果還不是terminal點，那麼create a nodes and select  
   
-3. Simulation  
+## 3. Simulation  
 Run a simulated playout from C until a result is achieved.  
 後面隨機simulation直到結束  
   
-4. Backpropagation  
+## 4. Backpropagation  
 Update the current move sequence with the simulation result.  
 update 結果到之前經過的每個選擇過的節點上  
   
