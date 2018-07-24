@@ -21,7 +21,7 @@ Labouchere System
   
 [更詳細的解釋Labouchere](http://www.rouletteonline.net/zh/%E8%BD%AE%E7%9B%98%E7%AD%96%E7%95%A5/labouchere-%E8%BD%AE%E7%9B%98%E6%8A%95%E6%B3%A8%E7%B3%BB%E7%BB%9F/)  
   
-Labouchere系統原理  
+**Labouchere系統原理**  
 使用Labouchere系統需要設定目標，確定想贏得的金額，  
 例如10元，然後把這10元拆解成5次的目標  
 例如[1,2,3,2,2]  
