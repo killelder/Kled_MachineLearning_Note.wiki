@@ -17,5 +17,6 @@
 D'Alembert Strategy  
 Labouchere System  
 上面這兩個策略的解釋是根據這篇[中文連結](https://hk.saowen.com/a/6e29e0867174773cbcd2fddc51353a79236d5918b21cad5c6daf4c5494da4c47)  
-看起來這篇與國外的這篇有相同之處  
+看起來是擷取我看的這篇國外的blog的精華  
   
+[更詳細的解釋Labouchere](http://www.rouletteonline.net/zh/%E8%BD%AE%E7%9B%98%E7%AD%96%E7%95%A5/labouchere-%E8%BD%AE%E7%9B%98%E6%8A%95%E6%B3%A8%E7%B3%BB%E7%BB%9F/)  
