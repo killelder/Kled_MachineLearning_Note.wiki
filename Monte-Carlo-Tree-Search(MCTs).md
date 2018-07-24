@@ -21,7 +21,7 @@ update 結果到之前經過的每個選擇過的節點上
 1. estimated value  
 2. visited times  
 
-**Node Selection**  
+# **Node Selection**  
 根據Upper Confidence Bounds(UCB)公式來評估reward  
 ri = vi + C*(ln(N)/ni)^(0.5)  
 vi是估計價值，ni是visited times  N是母節點的visited次數  
