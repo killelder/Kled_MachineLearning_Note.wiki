@@ -20,8 +20,20 @@ Labouchere System
 看起來是擷取我看的這篇國外的blog的精華  
   
 [更詳細的解釋Labouchere](http://www.rouletteonline.net/zh/%E8%BD%AE%E7%9B%98%E7%AD%96%E7%95%A5/labouchere-%E8%BD%AE%E7%9B%98%E6%8A%95%E6%B3%A8%E7%B3%BB%E7%BB%9F/)  
-
-下面這段是Labouchere的code，我還沒仔細研究  
+  
+Labouchere系統原理  
+使用Labouchere系統需要設定目標，確定想贏得的金額，  
+例如10元，然後把這10元拆解成5次的目標  
+例如[1,2,3,2,2]  
+如果把五個數字全部畫掉，那就代表已經完成目標  
+每次投注都是第一個+最後一個數字的和  
+這樣一定在這次獲利，那就可以一次畫掉兩個數字  
+變成[2,3,2]  
+但是如果輸的話，就要把輸掉的投注放在末尾  
+假設這次輸了就會變成[2,3,2,4]  
+持續持行上面的步驟，直到全部的五個數字畫掉就達成目標  
+  
+下面這段是Labouchere的code  
 ```python
 import random
 import time
