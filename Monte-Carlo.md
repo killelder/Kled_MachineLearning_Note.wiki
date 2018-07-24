@@ -11,7 +11,8 @@
   
 所以作者又試著找找看是不是有一個參數能夠承擔比較小的risk，同時又有不錯的profit  
 [**Using Monte Carlo to find Best multiple**](https://pythonprogramming.net/using-monte-carlo-to-snoop/?completed=/analyzing-monte-carlo-results/)  
-裡面找到最好的參數是1.75(每次失敗就下注前一次的1.75倍)  
+裡面根據起始金額10000，一次下注100，找到最好的參數是1.75(每次失敗就下注前一次的1.75倍)  
+如果不同起始金額，或許又有不同的參數  
   
 D'Alembert Strategy  
 Labouchere System  
