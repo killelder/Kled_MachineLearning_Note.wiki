@@ -28,7 +28,7 @@ vi是估計價值，ni是visited times  N是母節點的visited次數
 C是可調參數  
   
 但是如果action space很大，MCTs還是要花很多時間才能找到答案  
-這時候可以利用
-A. Domain Knowledge : 應該是利用回放之前人類的行為，來幫助MCTs減少一些可能性
+這時候可以利用  
+A. Domain Knowledge : 應該是利用回放之前人類的行為，來幫助MCTs減少一些可能性  
 B. Domain Independent : 主要在Simulation或者Tree的improve  
   
