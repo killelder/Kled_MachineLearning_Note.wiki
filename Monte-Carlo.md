@@ -136,3 +136,6 @@ print("Broke Percentage:", ((float(broke_count)/sample_size))*100.0)
 
 plt.show()
 ```
+  
+但是我其實本來是要研究MCTs  
+所以打算另外開一篇來講MCTs  
