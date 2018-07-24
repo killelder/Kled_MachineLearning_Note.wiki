@@ -11,5 +11,10 @@
   
 所以作者又試著找找看是不是有一個參數能夠承擔比較小的risk，同時又有不錯的profit  
 [**Using Monte Carlo to find Best multiple**](https://pythonprogramming.net/using-monte-carlo-to-snoop/?completed=/analyzing-monte-carlo-results/)  
+  
+D'Alembert Strategy  
+Labouchere System  
+上面這兩個策略的解釋是根據這篇[中文連結](https://hk.saowen.com/a/6e29e0867174773cbcd2fddc51353a79236d5918b21cad5c6daf4c5494da4c47)  
+看起來這篇與國外的這篇有相同之處  
 
   
