@@ -1,5 +1,5 @@
 [**參考**](http://mcts.ai/about/index.html)  
-[**待讀**](https://jeffbradberry.com/posts/2015/09/intro-to-monte-carlo-tree-search/)  
+[**Introduction to Monte Carlo Tree Search**](https://jeffbradberry.com/posts/2015/09/intro-to-monte-carlo-tree-search/)  
 [**待讀中文**](https://www.cnblogs.com/xmwd/p/python_game_based_on_MCTS_and_UCT_RAVE.html)  
   
 MCTs可以分成四個steps  
