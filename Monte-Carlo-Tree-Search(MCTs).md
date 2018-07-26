@@ -4,6 +4,7 @@
   
 MCTs可以分成四個steps  
 MCTs有一個限制條件必須是非隨機，且雙方都能夠看到現在所有資訊(我猜想可能是這樣需要算比較少次，否則就要模擬更多次)  
+這篇先照著這個限制的game來做發展  
   
 # **Node Selection**  
 根據Upper Confidence Bounds(UCB)公式來評估reward  
@@ -40,35 +41,30 @@ B. Domain Independent : 主要在Simulation或者Tree的improve
   
 # 實現一個MCTs的python code  
 會先將Game與MCTs分成兩個class，就是希望MCTs只注重在演算法，而不涉入任何Game的知識  
+Game的class大概會長的如下形式  
 ### Game Class  
 ```python
 class Board(object):
+    def __init__(self):
+        self.current_state = None
+        self.state_history = []
+        self.current_player = 0
+
     def start(self):
         # Returns a representation of the starting state of the game.
         pass
 
-    def current_player(self, state):
-        # Takes the game state and returns the current player's
-        # number.
-        pass
-
-    def next_state(self, state, play):
+    def next_state(self, state, action):
         # Takes the game state, and the move to be applied.
         # Returns the new game state.
         pass
 
-    def legal_plays(self, state_history):
+    def legal_plays(self, state):
         # Takes a sequence of game states representing the full
         # game history, and returns the full list of moves that
         # are legal plays for the current player.
         pass
 
-    def winner(self, state_history):
-        # Takes a sequence of game states representing the full
-        # game history.  If the game is now won, return the player
-        # number.  If the game is still ongoing, return zero.  If
-        # the game is tied, return a different distinct value, e.g. -1.
-        pass
 ```
   
 ### MCTs Class  
@@ -107,7 +103,7 @@ parent : 母節點
 但這樣看起來最初始的母節點儲存下來的話就等於儲存了整個MCT Tree  
 ```python
 class Node():
-    def __init__(self, state, parent=None):
+    def __init__(self, state=None, parent=None):
         self.visits=1
         self.reward=0.0    
         self.state=state
@@ -130,4 +126,17 @@ class Node():
             return True
         return False
 ```
-所以我的MCTs加入save and load node的動作  
+所以我的MCTs加入save and load node的動作並且把board game加入  
+利用pickle來save and load object  
+```python
+import pickle
+class MonteCarlo(object):
+    def __init__(self, board, **kwargs):
+        # ...
+        self.board = board
+        self.node = Node()
+
+    def savetree(self):
+        with open('node', 'wb') as output:
+            pickle.dump(current_node, output, pickle.HIGHEST_PROTOCOL)
+```
