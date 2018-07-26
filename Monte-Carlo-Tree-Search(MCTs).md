@@ -98,6 +98,7 @@ class MonteCarlo(object):
 這邊我想要跟blog寫得有些不一樣  
 在之前我記得看過的MCTs還會有一個node的class  
 裡面包含幾個node會有的屬性  
+### node  
 visit : 訪問過的次數  
 reward : 總共visit過的total reward  
 state : 現在是在甚麼狀態  
