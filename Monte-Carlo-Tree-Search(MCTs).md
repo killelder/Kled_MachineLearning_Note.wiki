@@ -103,7 +103,7 @@ reward : 總共visit過的total reward
 state : 現在是在甚麼狀態  
 children : 子節點  
 parent : 母節點  
-
+但這樣看起來最初始的母節點就是MCT Tree  
 ```python
 class Node():
     def __init__(self, state, parent=None):
