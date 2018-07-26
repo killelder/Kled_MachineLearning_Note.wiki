@@ -104,7 +104,7 @@ reward : 總共visit過的total reward
 state : 現在是在甚麼狀態  
 children : 子節點  
 parent : 母節點  
-但這樣看起來最初始的母節點就是MCT Tree  
+但這樣看起來最初始的母節點儲存下來的話就等於儲存了整個MCT Tree  
 ```python
 class Node():
     def __init__(self, state, parent=None):
@@ -129,5 +129,5 @@ class Node():
             #print("FULLY_EXPAND!!")
             return True
         return False
-        
 ```
+所以我的MCTs加入save and load node的動作  
