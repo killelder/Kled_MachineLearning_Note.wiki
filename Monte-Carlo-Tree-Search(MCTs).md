@@ -3,34 +3,94 @@
 [**待讀中文**](https://www.cnblogs.com/xmwd/p/python_game_based_on_MCTS_and_UCT_RAVE.html)  
   
 MCTs可以分成四個steps  
-## 1. Selection  
-Starting at root node R, recursively select optimal child nodes (explained below) until a leaf node L is reached.  
-從root開始選，然後一直選擇最好的child node，直到最後到達分支底部  
+MCTs有一個限制條件必須是非隨機，且雙方都能夠看到現在所有資訊(我猜想可能是這樣需要算比較少次，否則就要模擬更多次)  
   
-## 2. Expansion   
-If L is a not a terminal node (i.e. it does not end the game) then create one or more child nodes and select one C.  
-如果還不是terminal點，那麼create a nodes and select  
-  
-## 3. Simulation  
-Run a simulated playout from C until a result is achieved.  
-後面隨機simulation直到結束  
-  
-## 4. Backpropagation  
-Update the current move sequence with the simulation result.  
-update 結果到之前經過的每個選擇過的節點上  
-  
-每個node包含兩個重要的資訊  
-1. estimated value  
-2. visited times  
-
 # **Node Selection**  
 根據Upper Confidence Bounds(UCB)公式來評估reward  
 ri = vi + C*(ln(N)/ni)^(0.5)  
 vi是估計價值，ni是visited times  N是母節點的visited次數  
 C是可調參數  
   
+## 1. Selection  
+Starting at root node R, recursively select optimal child nodes (explained below) until a leaf node L is reached.  
+從root開始選，然後一直從child node set選擇最好的child node，直到選到有一個節點沒有嘗試過所有的可能性，  
+意即每個child node至少走過一遍，就結束Selection的動作  
+  
+## 2. Expansion   
+If L is a not a terminal node (i.e. it does not end the game) then create one or more child nodes and select one C.  
+如果還不是terminal點，那麼隨機選一個之前沒走過的 nodes，並加入tree裡  
+  
+## 3. Simulation  
+Run a simulated playout from C until a result is achieved.  
+後面隨機選擇，simulation直到Terminal node  
+  
+## 4. Backpropagation  
+Update the current move sequence with the simulation result.  
+update vi跟次數到之前經過的每個選擇過的節點上  
+  
+每個node包含兩個重要的資訊  
+1. estimated value  
+2. visited times  
+  
 但是如果action space很大，MCTs還是要花很多時間才能找到答案  
 這時候可以利用  
 A. Domain Knowledge : 應該是利用回放之前人類的行為，來幫助MCTs減少一些可能性  
 B. Domain Independent : 主要在Simulation或者Tree的improve  
+  
+# 實現一個MCTs的python code  
+會先將Game與MCTs分成兩個class，就是希望MCTs只注重在演算法，而不涉入任何Game的知識  
+### Game Class  
+```python
+class Board(object):
+    def start(self):
+        # Returns a representation of the starting state of the game.
+        pass
+
+    def current_player(self, state):
+        # Takes the game state and returns the current player's
+        # number.
+        pass
+
+    def next_state(self, state, play):
+        # Takes the game state, and the move to be applied.
+        # Returns the new game state.
+        pass
+
+    def legal_plays(self, state_history):
+        # Takes a sequence of game states representing the full
+        # game history, and returns the full list of moves that
+        # are legal plays for the current player.
+        pass
+
+    def winner(self, state_history):
+        # Takes a sequence of game states representing the full
+        # game history.  If the game is now won, return the player
+        # number.  If the game is still ongoing, return zero.  If
+        # the game is tied, return a different distinct value, e.g. -1.
+        pass
+```
+  
+### MCTs Class  
+```python
+class MonteCarlo(object):
+    def __init__(self, board, **kwargs):
+        # Takes an instance of a Board and optionally some keyword
+        # arguments.  Initializes the list of game states and the
+        # statistics tables.
+        pass
+
+    def update(self, state):
+        # Takes a game state, and appends it to the history.
+        pass
+
+    def get_play(self):
+        # Causes the AI to calculate the best move from the
+        # current game state and return it.
+        pass
+
+    def run_simulation(self):
+        # Plays out a "random" game from the current position,
+        # then updates the statistics tables with the result.
+        pass
+```
   
