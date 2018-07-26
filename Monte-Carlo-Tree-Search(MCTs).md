@@ -42,28 +42,26 @@ B. Domain Independent : 主要在Simulation或者Tree的improve
 # 實現一個MCTs的python code  
 會先將Game與MCTs分成兩個class，就是希望MCTs只注重在演算法，而不涉入任何Game的知識  
 Game的class大概會長的如下形式  
+Game也只是與MCTs的接口，真正Game相關的rule都會定義在State class與next_state裡面  
+
 ### Game Class  
 ```python
-class Board(object):
+class Game(object):
     def __init__(self):
         self.current_state = None
         self.state_history = []
         self.current_player = 0
+        self.terminal = -1
+        self.legal_plays = []
 
     def start(self):
         # Returns a representation of the starting state of the game.
-        pass
+        return self.current_state
 
     def next_state(self, state, action):
         # Takes the game state, and the move to be applied.
         # Returns the new game state.
-        pass
-
-    def legal_plays(self, state):
-        # Takes a sequence of game states representing the full
-        # game history, and returns the full list of moves that
-        # are legal plays for the current player.
-        pass
+        return self.current_state
 
 ```
   
