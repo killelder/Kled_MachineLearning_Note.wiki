@@ -13,5 +13,5 @@ Welcome to the Kled's Note wiki!
 這邊是fireplace的Note  
 [**Kled fireplace HS Simulator Note**](https://github.com/killelder/Kled_MachineLearning_Note/wiki/Kled's-FirePlace-Note)  
   
-3. MCTs筆記
+3. MCTs筆記  
 [**MCTs**](https://github.com/killelder/Kled_MachineLearning_Note/wiki/Monte-Carlo-Tree-Search(MCTs))  
