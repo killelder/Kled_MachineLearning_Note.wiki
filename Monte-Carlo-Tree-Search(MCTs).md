@@ -10,6 +10,7 @@ MCTs有一個限制條件必須是非隨機，且雙方都能夠看到現在所�
 ri = vi + C*(ln(N)/ni)^(0.5)  
 vi是估計價值，ni是visited times  N是母節點的visited次數  
 C是可調參數  
+(C ~= 2^0.5)  
   
 ## 1. Selection  
 Starting at root node R, recursively select optimal child nodes (explained below) until a leaf node L is reached.  
