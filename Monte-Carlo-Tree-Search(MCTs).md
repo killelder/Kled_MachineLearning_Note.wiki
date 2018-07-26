@@ -95,3 +95,38 @@ class MonteCarlo(object):
         pass
 ```
   
+這邊我想要跟blog寫得有些不一樣  
+在之前我記得看過的MCTs還會有一個node的class  
+裡面包含幾個node會有的屬性  
+visit : 訪問過的次數  
+reward : 總共visit過的total reward  
+state : 現在是在甚麼狀態  
+children : 子節點  
+parent : 母節點  
+
+```python
+class Node():
+    def __init__(self, state, parent=None):
+        self.visits=1
+        self.reward=0.0    
+        self.state=state
+        self.children=[]
+        self.parent=parent 
+        
+    def add_child(self,child_state):
+        child=Node(child_state,self)        
+        self.children.append(child)
+    
+    def update(self,reward):
+        self.reward+=reward
+        self.visits+=1
+    
+    def fully_expanded(self):
+        tried_children=[c.state for c in self.children]
+        #print(self.state.possiblemove)
+        if len(tried_children) == len(self.state.possiblemove):
+            #print("FULLY_EXPAND!!")
+            return True
+        return False
+        
+```
