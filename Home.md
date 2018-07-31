@@ -15,3 +15,5 @@ Welcome to the Kled's Note wiki!
   
 3. MCTs筆記  
 [**MCTs**](https://github.com/killelder/Kled_MachineLearning_Note/wiki/Monte-Carlo-Tree-Search(MCTs))  
+  
+4. 預計還會用到GAN生成對抗網路  
