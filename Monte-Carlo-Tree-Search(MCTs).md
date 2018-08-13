@@ -42,7 +42,6 @@ B. Domain Independent : 主要在Simulation或者Tree的improve
 # 實現一個MCTs的python code  
 會先將Game與MCTs分成兩個class，就是希望MCTs只注重在演算法，而不涉入任何Game的知識  
 Game的class大概會長的如下形式  
-Game也只是與MCTs的接口，真正Game相關的rule都會定義在State class與next_state裡面  
 
 ### Game Class  
 ```python
@@ -69,18 +68,26 @@ class Game(object):
 ```
   
 ### MCTs Class  
+MCTs則定義了上述4種行為: select, expansion, simulation, back propagation  
+
 ```python
-class MonteCarlo(object):
+class MCTs(object):
     def __init__(self, game, **kwargs):
         # Takes an instance of a Board and optionally some keyword
         # arguments.  Initializes the list of game states and the
         # statistics tables and mother node
-        self.node = []
+        self.node = Node()
         pass
 
     def load_node(self):
-        # load 
-
+        # load
+        self.node = pickle.load(open("node", "rb"))
+        pass
+    
+    def save_node(self):
+        with open('node', 'wb') as output:
+            pickle.dump(self.node, output, pickle.HIGHEST_PROTOCOL)
+    
     def select(self):
         # Calculate which is the best choice and select the action
         # feedback to game
@@ -90,7 +97,8 @@ class MonteCarlo(object):
     def expansion(self):
         # random choose one possible action 
         # and do (random)simulation then back propagation and update to node
- 
+        pass
+    
     def simulation(self):
         # Plays out a "random" game from the current position,
         # then updates the statistics tables with the result.
@@ -101,10 +109,9 @@ class MonteCarlo(object):
         
 ```
   
-這邊我想要跟blog寫得有些不一樣  
-在之前我記得看過的MCTs還會有一個node的class  
+# Node Class
+最後是node
 裡面包含幾個node會有的屬性  
-### node  
 visit : 訪問過的次數  
 reward : 總共visit過的total reward  
 state : 現在是在甚麼狀態  
@@ -135,18 +142,4 @@ class Node():
             #print("FULLY_EXPAND!!")
             return True
         return False
-```
-所以我的MCTs加入save and load node的動作並且把board game加入  
-利用pickle來save and load object  
-```python
-import pickle
-class MonteCarlo(object):
-    def __init__(self, board, **kwargs):
-        # ...
-        self.board = board
-        self.node = Node()
-
-    def savetree(self):
-        with open('node', 'wb') as output:
-            pickle.dump(current_node, output, pickle.HIGHEST_PROTOCOL)
 ```
