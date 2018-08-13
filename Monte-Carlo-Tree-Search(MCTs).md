@@ -55,12 +55,15 @@ class Game(object):
         self.legal_plays = []
 
     def start(self):
-        # Returns a representation of the starting state of the game.
+        # Returns a representation of the initial state of the game.
+        # Do initializing
         return self.current_state
 
     def next_state(self, state, action):
         # Takes the game state, and the move to be applied.
         # Returns the new game state.
+        # 1. Do action then change state
+        # 2. Check Game End or not
         return self.current_state
 
 ```
@@ -68,25 +71,34 @@ class Game(object):
 ### MCTs Class  
 ```python
 class MonteCarlo(object):
-    def __init__(self, board, **kwargs):
+    def __init__(self, game, **kwargs):
         # Takes an instance of a Board and optionally some keyword
         # arguments.  Initializes the list of game states and the
-        # statistics tables.
+        # statistics tables and mother node
+        self.node = []
         pass
 
-    def update(self, state):
-        # Takes a game state, and appends it to the history.
+    def load_node(self):
+        # load 
+
+    def select(self):
+        # Calculate which is the best choice and select the action
+        # feedback to game
+        # go to next node
         pass
 
-    def get_play(self):
-        # Causes the AI to calculate the best move from the
-        # current game state and return it.
-        pass
-
-    def run_simulation(self):
+    def expansion(self):
+        # random choose one possible action 
+        # and do (random)simulation then back propagation and update to node
+ 
+    def simulation(self):
         # Plays out a "random" game from the current position,
         # then updates the statistics tables with the result.
         pass
+    
+    def back_propagation(self):
+        # update mother node till first node
+        
 ```
   
 這邊我想要跟blog寫得有些不一樣  
