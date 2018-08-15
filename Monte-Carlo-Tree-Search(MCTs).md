@@ -143,3 +143,7 @@ class Node():
             return True
         return False
 ```
+寫到一半發現自己物件導向的功力有點薄弱  
+很多功能都不知道要分配給node還是MCTs還是game  
+造成功能打結  
+可能要研究一下物件導向的基礎  
