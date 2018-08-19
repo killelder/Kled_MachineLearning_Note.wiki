@@ -69,43 +69,108 @@ class Game(object):
   
 ### MCTs Class  
 MCTs則定義了上述4種行為: select, expansion, simulation, back propagation  
-
+(除此之外還定義了load跟save的功能)  
+MCTs可以看成是一個會對env(game)做行為的一個訓練engine  
+把實際遊戲的行為徹底切割放在game底下, 並把訓練的結果儲存再Node中  
+而實作的詳細解說都在下面各function定義裡面  
 ```python
 class MCTs(object):
     def __init__(self, game, **kwargs):
-        # Takes an instance of a Board and optionally some keyword
-        # arguments.  Initializes the list of game states and the
-        # statistics tables and mother node
-        self.node = Node()
-        pass
-
-    def load_node(self):
-        # load
-        self.node = pickle.load(open("node", "rb"))
+        """
+            import game and node
+            game is like an enviroment
+            node is like an information list
+        """
+        self.game = game
+        self.node = Node(game.current_state,game.possiblemove)
+        
+    def load_node(self,path):
+        self.node = pickle.load(open(path, "rb"))
         pass
     
-    def save_node(self):
-        with open('node', 'wb') as output:
+    def save_node(self,path):
+        with open(path, 'wb') as output:
             pickle.dump(self.node, output, pickle.HIGHEST_PROTOCOL)
     
     def select(self):
-        # Calculate which is the best choice and select the action
-        # feedback to game
-        # go to next node
-        pass
+        """
+            select by Value UCT formula
+            and action to game to next state
+            return selected node
+        """
+        tempnode = None    
+        maxscore = -999
+        next_action = None
+        for i in range(len(self.node.children)):
+            cvalue = self.node.children[i].reward + pow(2*math.log(self.node.visits)/self.node.children[i].visits,0.5)
+            if self.node.children[i].reward + pow(2*math.log(self.node.visits)/self.node.children[i].visits,0.5) > maxscore:
+                maxscore = cvalue
+                tempnode = self.node.children[i]
+                next_action = i
+        self.game.next_state(next_action)
+        return tempnode
 
     def expansion(self):
-        # random choose one possible action 
-        # and do (random)simulation then back propagation and update to node
-        pass
+        """
+            combine simulation and back propagation in expansion
+            1. choose one unselected child ==> add child into children
+            2. simulation
+            3. back_propagtion
+        """
+        next_action = 0
+        for i in range(len(self.node.possiblemove)):
+            if i not in self.node.children:                
+                next_action = i
+                break
+        next_state, next_possiblemove = self.game.next_state(next_action)
+        new_node = Node(next_state,next_possiblemove,self.node)
+        
+        self.node.children[next_action] = new_node
+        self.node = new_node
+        reward = self.simulation()
+        self.back_propagation(reward)
     
     def simulation(self):
-        # Plays out a "random" game from the current position,
-        # then updates the statistics tables with the result.
+        """
+            random choose action till game terminal
+        """
+        tempnode = self.node
+        while self.game.terminal != True:
+            next_action = random.randint(0,len(tempnode.possiblemove)-1)
+            next_state, next_possiblemove = self.game.next_state(next_action)
+            tempnode = Node(next_state,next_possiblemove,tempnode)
+        return self.game.reward
+    
+    def back_propagation(self,reward):
+        """
+            iteration update node till no parent
+        """
+        while self.node.parent!=None:
+            self.node.reward += reward
+            self.node.visits += 1
+            self.node = self.node.parent
         pass
     
-    def back_propagation(self):
-        # update mother node till first node
+    def mct_simulation(self):
+        """
+            select till possiblemove number != children number select
+            game.terminal ==> finished one train loop
+            return 0 ==> have a best choice
+            return 1 ==> finish expansion
+        """
+        
+        if self.game.terminal:
+            #print("select simulation best way")
+            #print(self.game.state_history)
+            self.back_propagation(self.game.reward)
+            return 0
+        elif len(self.node.possiblemove) == len(self.node.children):
+            self.node = self.select()
+            return self.mct_simulation()
+        elif len(self.node.possiblemove) > len(self.node.children):
+            self.expansion()
+        
+        return 1
         
 ```
   
