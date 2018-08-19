@@ -116,34 +116,20 @@ visit : 訪問過的次數
 reward : 總共visit過的total reward  
 state : 現在是在甚麼狀態  
 children : 子節點  
-parent : 母節點  
-但這樣看起來最初始的母節點儲存下來的話就等於儲存了整個MCT Tree  
+parent : 母節點 
+possiblemove : 接下來可以做的行動  
+Node包含了各種information, 但沒有任何function  
+把最初始的母節點儲存下來的話就等於儲存了整個MCT Tree的information  
 ```python
 class Node():
-    def __init__(self, state=None, parent=None):
+    """
+        only record Node information
+    """
+    def __init__(self, state=None, possiblemove=None, parent=None):
         self.visits=1
-        self.reward=0.0    
-        self.state=state
-        self.children=[]
+        self.reward = 0.0    
+        self.state = state
+        self.children = dict()
         self.parent=parent 
-        
-    def add_child(self,child_state):
-        child=Node(child_state,self)        
-        self.children.append(child)
-    
-    def update(self,reward):
-        self.reward+=reward
-        self.visits+=1
-    
-    def fully_expanded(self):
-        tried_children=[c.state for c in self.children]
-        #print(self.state.possiblemove)
-        if len(tried_children) == len(self.state.possiblemove):
-            #print("FULLY_EXPAND!!")
-            return True
-        return False
+        self.possiblemove = possiblemove
 ```
-寫到一半發現自己物件導向的功力有點薄弱  
-很多功能都不知道要分配給node還是MCTs還是game  
-造成功能打結  
-可能要研究一下物件導向的基礎  
