@@ -9,7 +9,7 @@ Google推出ML Kit為了讓設計師可以更輕鬆的開發行動端的Machine 
   
 但其實我打算看的是運算的資源怎麼在手機上處理的  
 參考 [codelabs的TFlite](https://codelabs.developers.google.com/codelabs/tensorflow-for-poets-2-tflite/index.html?index=..%2F..%2Findex#2)  
-參考 [TensorFlow Lite 深度解析](https://chinagdg.org/2018/06/tensorflow-lite-%E6%B7%B1%E5%BA%A6%E8%A7%A3%E6%9E%90/)  
+參考 [TensorFlow Lite推廣深度解析](https://hk.saowen.com/a/0c050da5c5ffccb788e9386081a205d9a969fcb968b20df6038d65a7015af495)  
   
 一開始終端設備會通過mmap以內存映射的形式, 將模型文件仔入客戶端內存中,  
 其中包含了所有的Tensor, Operator, Buffer等信息,  
