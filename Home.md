@@ -1,6 +1,7 @@
 Welcome to the Kled's Note wiki!  
-(Update to 2018/07/11)  
-
+(Update to 2018/09/28)  
+  
+[Google ML Kit](https://github.com/killelder/Kled_MachineLearning_Note/wiki/ML-Kit)  
 這裡打算做為Machine Learning的筆記本，  
 當然如果有source code也會放上來，  
 目前打算做的一個計劃，  
