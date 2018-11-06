@@ -240,5 +240,10 @@ L1正則化是拿特徵項的係數的大小來當作懲罰項，仍然可以讓
 ## 多個標籤  
 如果一個東西同時可以是多個類別的成員，那不能使用softmax，必須依賴多個邏輯回歸  
   
+# Embedding  
+構建推薦系統  
+輸入 : 50萬用戶已經看過的100萬部影片  
+任務 : 向用戶推薦影片  
+先分類影片相不相似  
 
 [Neural Networks Manifolds and Topology](http://colah.github.io/posts/2014-03-NN-Manifolds-Topology/)  
