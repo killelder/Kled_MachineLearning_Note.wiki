@@ -211,4 +211,4 @@ L0正則化是看有幾個參數來當作懲罰項(叫你減少特徵項)
 L1正則化是拿特徵項的係數的大小來當作懲罰項，仍然可以讓很多係數歸零也有稀疏性  
 但同時保留重要特徵可以獲得比較大係數的效果  
   
-
+[Neural Networks Manifolds and Topology](http://colah.github.io/posts/2014-03-NN-Manifolds-Topology/)  
