@@ -102,6 +102,7 @@ cities.reindex(np.random.permutation(cities.index)) #隨機排列
 讓新的線性組合 y = b + w1x1 + w2x2 + w3x3  
 這樣就可以讓線性模型學習非線性數據  
 或是用另外一種方式把兩種特徵的某些範圍拿出來做組合  
+例如經緯度的組合  
 ```
 binned_latitude_X_longitude(lat, lon) = [
   0  < lat <= 10 AND 0  < lon <= 15
