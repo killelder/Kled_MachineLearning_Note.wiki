@@ -234,5 +234,11 @@ L1正則化是拿特徵項的係數的大小來當作懲罰項，仍然可以讓
 工作原理是，在一個梯度step中，隨機丟棄網路的單元  
 丟棄的越多，正則效果越強，選0~1中間的值不要選0或1  
   
+# 多類別神經網路  
+對於真正要判斷這個東西，仍然需要評估每一個output的值進行計算，來猜測最後東西到底是甚麼  
+  
+## 多個標籤  
+如果一個東西同時可以是多個類別的成員，那不能使用softmax，必須依賴多個邏輯回歸  
+  
 
 [Neural Networks Manifolds and Topology](http://colah.github.io/posts/2014-03-NN-Manifolds-Topology/)  
