@@ -95,6 +95,24 @@ cities.reindex(np.random.permutation(cities.index)) #隨機排列
 4. 不良特徵 : 實驗做錯有問題  
 利用一些方法挑出這些不良值  
   
+# 交叉特徵  
+## 交叉特徵
+如果沒辦法用簡單的線性模型表達的時候，
+可以考慮創建一個x3 = x1*x2(或其他任何非線性組合)  
+讓新的線性組合 y = b + w1x1 + w2x2 + w3x3  
+這樣就可以讓線性模型學習非線性數據  
+或是用另外一種方式把兩種特徵的某些範圍拿出來做組合  
+```
+binned_latitude_X_longitude(lat, lon) = [
+  0  < lat <= 10 AND 0  < lon <= 15
+  0  < lat <= 10 AND 15 < lon <= 30
+  10 < lat <= 20 AND 0  < lon <= 15
+  10 < lat <= 20 AND 15 < lon <= 30
+  20 < lat <= 30 AND 0  < lon <= 15
+  20 < lat <= 30 AND 15 < lon <= 30
+]
+```  
+  
 # estimator API  
 Google近幾年推出的高階API，能夠幫助新手更容易上手tensorflow  
 
