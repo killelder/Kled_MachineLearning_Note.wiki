@@ -3,6 +3,10 @@ Welcome to the Kled's Note wiki!
   
 [Google ML Kit](https://github.com/killelder/Kled_MachineLearning_Note/wiki/ML-Kit)  
 這裡打算做為Machine Learning的筆記本，  
+[值得一看的blog](https://petewarden.com/2015/05/23/why-are-eight-bits-enough-for-deep-neural-networks/
+)  
+裡面有講有關於神經網路加速運算的事情  
+  
 當然如果有source code也會放上來，  
 目前打算做的一個計劃，  
 
