@@ -1,7 +1,13 @@
 Welcome to the Kled's Note wiki!  
 (Update to 2018/09/28)  
   
+[Google機器學習先修](https://github.com/killelder/Kled_MachineLearning_Note/wiki/%E6%A9%9F%E5%99%A8%E5%AD%B8%E7%BF%92%E6%A6%82%E5%BF%B5) 
+這是Google推出的影音教學, 教學一些Machine Learning中間會遇到的一些小技巧  
+包括正則化與data process  
+  
 [Google ML Kit](https://github.com/killelder/Kled_MachineLearning_Note/wiki/ML-Kit)  
+這是Google在手機上推出的Machine Learning API, 比較沒有甚麼特別的地方 
+
 這裡打算做為Machine Learning的筆記本，  
 [值得一看的blog](https://petewarden.com/2015/05/23/why-are-eight-bits-enough-for-deep-neural-networks/
 )  
